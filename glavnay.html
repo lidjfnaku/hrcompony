@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Система кадрового учета для управления сотрудниками, отделами, отпусками и больничными">
+    <meta name="keywords" content="HR, кадровый учет, сотрудники, управление персоналом">
+    <meta name="author" content="HR Management System">
+    <title>HR Система - Управление персоналом</title>
+    <link rel="stylesheet" href="css/glavnay.css">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="glavnay.html" class="logo">
+                    <span class="logo-icon">👥</span>
+                    <span class="logo-text">HR System</span>
+                </a>
+                
+                <button class="menu-toggle" id="menuToggle">
+                    <span class="hamburger"></span>
+                </button>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="glavnay.html" class="nav-link active">Главная</a></li>
+                    <li><a href="auth.html" class="nav-link">Вход</a></li>
+                    <li><a href="dashboard.html" class="nav-link">Панель управления</a></li>
+                    <li><a href="employees.html" class="nav-link">Сотрудники</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Герой-секция -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Управляйте персоналом эффективно</h1>
+                <p class="hero-subtitle">Полноценная система кадрового учета для малого и среднего бизнеса</p>
+                <div class="hero-actions">
+                    <a href="auth.html" class="btn btn-primary">
+                        <span class="btn-icon">🚀</span>
+                        Начать бесплатно
+                    </a>
+                    <a href="#features" class="btn btn-outline">
+                        <span class="btn-icon">▶️</span>
+                        Смотреть демо
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="dashboard-preview">
+                    <div class="preview-header">
+                        <span class="preview-dot dot-red"></span>
+                        <span class="preview-dot dot-yellow"></span>
+                        <span class="preview-dot dot-green"></span>
+                    </div>
+                    <div class="preview-content">
+                        <div class="preview-chart">
+                            <div class="chart-bar" style="height: 60%;"></div>
+                            <div class="chart-bar" style="height: 80%;"></div>
+                            <div class="chart-bar" style="height: 40%;"></div>
+                            <div class="chart-bar" style="height: 70%;"></div>
+                            <div class="chart-bar" style="height: 90%;"></div>
+                        </div>
+                        <div class="preview-table">
+                            <div class="table-row" style="width: 80%;"></div>
+                            <div class="table-row" style="width: 60%;"></div>
+                            <div class="table-row" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция возможностей -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Все, что нужно для управления персоналом</h2>
+                <p class="section-subtitle">Полный набор инструментов для эффективной работы отдела кадров</p>
+            </div>
+            
+            <div class="features-grid">
+                <!-- Карточка 1 -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">👤</div>
+                        <div class="feature-number">01</div>
+                    </div>
+                    <h3 class="feature-title">Учет сотрудников</h3>
+                    <p class="feature-description">Полная база данных сотрудников с историей работы, контактами и документами</p>
+                    <ul class="feature-list">
+                        <li>
+                            <span class="list-icon">✓</span>
+                            <span>Личные данные</span>
+                        </li>
+                        <li>
+                            <span class="list-icon">✓</span>
+                            <span>Должностные инструкции</span>
+                        </li>
+                        <li>
+                            <span class="list-icon">✓</span>
+                            <span>История найма</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Карточка 2 -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">📅</div>
+                        <div class="feature-number">02</div>
+                    </div>
+                    <h3 class="feature-title">Отпуска и больничные</h3>
+                    <p class="feature-description">Управление рабочим временем, планирование отпусков и учет больничных листов</p>
+                    <ul class="feature-list">
+                        <li>
+                            <span class="list-icon">✓</span>
+                            <span>Календарь отпусков</span>
+                        </li>
+                        <li>
+                            <span class="list-icon">✓</span>
+                            <span>Автоматические уведомления</span>
+                        </li>
+                        <li>
+                            <span class="list-icon">✓</span>
+                            <span>Отчетность по больничным</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Карточка 3 -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-number">03</div>
+                    </div>
+                    <h3 class="feature-title">Аналитика и отчеты</h3>
+                    <p class="feature-description">Готовые отчеты и аналитика по ключевым показателям работы персонала</p>
+                    <ul class="feature-list">
+                        <li>
+                            <span class="list-icon">✓</span>
+                            <span>Текучесть кадров</span>
+                        </li>
+                        <li>
+                            <span class="list-icon">✓</span>
+                            <span>Затраты на персонал</span>
+                        </li>
+                        <li>
+                            <span class="list-icon">✓</span>
+                            <span>Производительность</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Карточка 4 -->
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">🔒</div>
+                        <div class="feature-number">04</div>
+                    </div>
+                    <h3 class="feature-title">Безопасность данных</h3>
+                    <p class="feature-description">Многоуровневая защита персональных данных сотрудников и компании</p>
+                    <ul class="feature-list">
+                        <li>
+                            <span class="list-icon">✓</span>
+                            <span>Шифрование данных</span>
+                        </li>
+                        <li>
+                            <span class="list-icon">✓</span>
+                            <span>Ролевой доступ</span>
+                        </li>
+                        <li>
+                            <span class="list-icon">✓</span>
+                            <span>Резервное копирование</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция статистики -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">1,000+</div>
+                    <div class="stat-label">Компаний</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50,000+</div>
+                    <div class="stat-label">Сотрудников</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">99%</div>
+                    <div class="stat-label">Довольных клиентов</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Поддержка</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Готовы оптимизировать кадровый учет?</h2>
+                <p class="cta-text">Присоединяйтесь к тысячам компаний, которые уже автоматизировали работу с персоналом</p>
+                <div class="cta-actions">
+                    <a href="auth.html" class="btn btn-primary btn-large">
+                        <span class="btn-icon">👤</span>
+                        Создать аккаунт
+                    </a>
+                    <a href="#contact" class="btn btn-outline btn-large">
+                        <span class="btn-icon">📞</span>
+                        Запросить демо
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <span class="logo-icon">👥</span>
+                        <span class="logo-text">HR System</span>
+                    </div>
+                    <p class="footer-description">
+                        Профессиональное решение для автоматизации кадрового учета с 2024 года.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">Продукт</h3>
+                    <ul class="footer-links">
+                        <li><a href="#features">Возможности</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">Страницы</h3>
+                    <ul class="footer-links">
+                        <li><a href="glavnay.html">Главная</a></li>
+                        <li><a href="auth.html">Вход</a></li>
+                        <li><a href="dashboard.html">Панель управления</a></li>
+                        <li><a href="employees.html">Сотрудники</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">Контакты</h3>
+                    <ul class="footer-contacts">
+                        <li>📧 info@hr-system.com</li>
+                        <li>📞 +7 (999) 123-45-67</li>
+                        <li>📍 Новосибисрк, ул. Красный проспект, 123</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 HR Management System. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

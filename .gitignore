@@ -1,0 +1,78 @@
+# .gitignore
+
+# === Docker ===
+# Игнорируем локальные настройки Docker
+docker-compose.override.yml
+.env
+.env.local
+.env.*.local
+
+# === PHP ===
+# Зависимости Composer
+/vendor/
+composer.phar
+composer.lock
+
+# Логи и кэш
+/storage/logs/*.log
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+
+# Файлы среды
+.env
+.env.production
+.env.staging
+
+# IDE файлы
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+
+# Файлы сессий
+session.save_path
+/tmp/
+
+# === Системные файлы ===
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Редакторы
+*.sublime-project
+*.sublime-workspace
+
+# === Базы данных ===
+# Резервные копии БД
+*.sql
+*.sqlite
+*.dump
+*.backup
+
+# Файлы дампов
+/dumps/
+/backups/
+
+# === Загружаемые файлы ===
+/uploads/
+/storage/app/public/uploads/
+/storage/app/private/
+
+# === Кэш PHP ===
+*.cache.php
+
+# === Конфигурационные файлы ===
+/config/debugbar.php
+/config/development/
+/config/staging/
+
+# === Логи приложения ===
+/*.log
+/logs/*.log

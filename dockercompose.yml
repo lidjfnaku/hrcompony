@@ -1,0 +1,63 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  # PHP + Apache сервер
+  web:
+    build: .
+    container_name: employee_management_web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+      - ./config/php.ini:/usr/local/etc/php/conf.d/custom.ini
+    environment:
+      - DB_HOST=db
+      - DB_NAME=company_db
+      - DB_USER=admin
+      - DB_PASS=secret
+    depends_on:
+      - db
+    networks:
+      - app-network
+
+  # MySQL база данных
+  db:
+    image: mysql:8.0
+    container_name: employee_management_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: company_db
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - app-network
+
+  # phpMyAdmin для управления БД
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: employee_management_pma
+    restart: always
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 256M
+    depends_on:
+      - db
+    networks:
+      - app-network
+
+volumes:
+  db_data:
+
+networks:
+  app-network:
+    driver: bridge

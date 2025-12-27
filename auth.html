@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Система - Вход</title>
+    <link rel="stylesheet" href="css/glavnay.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="glavnay.html">← На главную</a>
+        </nav>
+    </header>
+    
+    <main class="auth-page">
+        <div class="auth-container">
+            <h1>Вход в систему</h1>
+            
+            <!-- Форма входа -->
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="showTab('login')">Вход</button>
+                <button class="tab-btn" onclick="showTab('register')">Регистрация</button>
+            </div>
+            
+            <!-- Вкладка входа -->
+            <div id="login-tab" class="tab-content active">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" placeholder="ваш@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Пароль:</label>
+                        <input type="password" id="password" placeholder="Введите пароль" required>
+                    </div>
+                    
+                    <button type="submit" class="btn">Войти</button>
+                    
+                    <div class="auth-links">
+                        <a href="#">Забыли пароль?</a>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Вкладка регистрации -->
+            <div id="register-tab" class="tab-content">
+                <form id="register-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first-name">Имя:</label>
+                            <input type="text" id="first-name" placeholder="Иван" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="last-name">Фамилия:</label>
+                            <input type="text" id="last-name" placeholder="Иванов" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-email">Email:</label>
+                        <input type="email" id="reg-email" placeholder="ваш@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-password">Пароль:</label>
+                        <input type="password" id="reg-password" placeholder="Не менее 8 символов" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirm-password">Повторите пароль:</label>
+                        <input type="password" id="confirm-password" placeholder="Повторите пароль" required>
+                    </div>
+                    
+                    <button type="submit" class="btn">Зарегистрироваться</button>
+                </form>
+            </div>
+            
+            <div class="auth-info">
+                <p>Демо-доступ для тестирования:</p>
+                <p><strong>Логин:</strong> admin</p>
+                <p><strong>Пароль:</strong> 123</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showTab(tabName) {
+            // Скрыть все вкладки
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Убрать активный класс у всех кнопок
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Показать выбранную вкладку
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // Сделать кнопку активной
+            event.target.classList.add('active');
+        }
+        
+        // Обработка формы входа
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Демо-авторизация (позже заменим на реальную)
+            if (email && password) {
+                alert('Вход выполнен! Переходим в панель управления...');
+                window.location.href = 'dashboard.html';
+            }
+        });
+        
+        // Обработка формы регистрации
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('reg-password').value;
+            const confirm = document.getElementById('confirm-password').value;
+            
+            if (password !== confirm) {
+                alert('Пароли не совпадают!');
+                return;
+            }
+            
+            alert('Регистрация успешна! Теперь вы можете войти.');
+            showTab('login');
+        });
+    </script>
+</body>
+</html>
